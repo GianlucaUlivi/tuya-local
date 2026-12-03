@@ -1,0 +1,291 @@
+name: Floor lamp
+products:
+  - id: yivl1cgcemaj5czl
+    manufacturer: LSC Smart Connect
+    model: Aurora Floor Lamp
+entities:
+  - entity: switch
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+
+  - entity: light
+    name: White
+    icon: "mdi:floor-lamp-dual"
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        name: color_temp
+        type: integer
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+
+  - entity: light
+    name: Aurora
+    icon: "mdi:floor-lamp-torchiere"
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+      - id: 110
+        name: brightness
+        type: integer
+        optional: true
+        range:
+          min: 10
+          max: 1000
+
+  - entity: light
+    name: Ambient
+    icon: "mdi:led-strip-variant"
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+      - id: 24
+        name: rgbhsv
+        type: hex
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+
+  - entity: select
+    name: Aurora mode
+    icon: "mdi:palette"
+    category: config
+    dps:
+      - id: 104
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: Red
+          - dps_val: "2"
+            value: Green
+          - dps_val: "3"
+            value: Blue
+          - dps_val: "4"
+            value: Red & Green
+          - dps_val: "5"
+            value: Red & Blue
+          - dps_val: "6"
+            value: Green & Blue
+          - dps_val: "7"
+            value: Red & Green & Blue 1
+          - dps_val: "8"
+            value: Red & Green & Blue 2
+
+  - entity: select
+    name: Ambient preset
+    icon: "mdi:palette"
+    category: config
+    dps:
+      - id: 107
+        type: string
+        optional: true
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: Iceland Blue
+          - dps_val: "2"
+            value: Sea Of Cloud
+          - dps_val: "3"
+            value: Firefly Night
+          - dps_val: "4"
+            value: Grassland
+          - dps_val: "5"
+            value: Late Autumn
+          - dps_val: "6"
+            value: Party
+
+  - entity: number
+    name: Ambient speed
+    icon: "mdi:speedometer"
+    category: config
+    dps:
+      - id: 108
+        type: integer
+        optional: true
+        name: value
+        unit: "%"
+        range:
+          min: 1
+          max: 100
+
+  - entity: switch
+    name: Music
+    icon: "mdi:music"
+    category: config
+    dps:
+      - id: 105
+        type: base64
+        optional: true
+        name: switch
+        mask: "00FF000000000000"
+        mapping:
+          - dps_val: 0
+            value: false
+          - dps_val: 1
+            value: true
+
+  - entity: select
+    name: Music mode
+    icon: "mdi:music"
+    category: config
+    dps:
+      - id: 105
+        type: base64
+        optional: true
+        name: option
+        mask: "FF00000000000000"
+        mapping:
+          - dps_val: 1
+            value: Rock
+          - dps_val: 2
+            value: Jazz
+          - dps_val: 3
+            value: Classical
+          - dps_val: 4
+            value: Roll
+          - dps_val: 5
+            value: Energy
+          - dps_val: 6
+            value: Spectrum
+
+  - entity: number
+    name: Music sensitivity
+    icon: "mdi:microphone"
+    category: config
+    dps:
+      - id: 105
+        type: base64
+        optional: true
+        name: music_mode
+        mask: "FF00000000000000"
+      - id: 105
+        type: base64
+        optional: true
+        name: value
+        unit: "%"
+        mask: "0000FF0000000000"
+        range:
+          min: 0
+          max: 100
+        mapping:
+          - constraint: music_mode
+            conditions:
+              - dps_val: 1
+                value_redirect: rock
+              - dps_val: 2
+                value_redirect: jazz
+              - dps_val: 3
+                value_redirect: classical
+              - dps_val: 4
+                value_redirect: roll
+              - dps_val: 5
+                value_redirect: energy
+              - dps_val: 6
+                value_redirect: spectrum
+      - id: 105
+        type: base64
+        optional: true
+        name: rock
+        unit: "%"
+        mask: "0000FF0000000000"
+        range:
+          min: 0
+          max: 100
+      - id: 105
+        type: base64
+        optional: true
+        name: jazz
+        unit: "%"
+        mask: "000000FF00000000"
+        range:
+          min: 0
+          max: 100
+      - id: 105
+        type: base64
+        optional: true
+        name: classical
+        unit: "%"
+        mask: "00000000FF000000"
+        range:
+          min: 0
+          max: 100
+      - id: 105
+        type: base64
+        optional: true
+        name: roll
+        unit: "%"
+        mask: "0000000000FF0000"
+        range:
+          min: 0
+          max: 100
+      - id: 105
+        type: base64
+        optional: true
+        name: energy
+        unit: "%"
+        mask: "000000000000FF00"
+        range:
+          min: 0
+          max: 100
+      - id: 105
+        type: base64
+        optional: true
+        name: spectrum
+        unit: "%"
+        mask: "00000000000000FF"
+        range:
+          min: 0
+          max: 100
+
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86399
+
+  - entity: sensor
+    name: Countdown
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 109
+        type: integer
+        name: sensor
+        unit: min
