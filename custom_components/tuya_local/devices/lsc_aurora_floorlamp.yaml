@@ -126,6 +126,78 @@ entities:
           - dps_val: "6"
             value: Party
 
+  - entity: button
+    name: Apply ambient preset
+    icon: "mdi:palette"
+    dps:
+      - id: 107
+        type: string
+        optional: true
+        name: preset
+      - id: 107
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - constraint: preset
+            conditions:
+              - dps_val: null
+                invalid: true
+              - dps_val: "1"
+                value_redirect: preset_1
+              - dps_val: "2"
+                value_redirect: preset_2
+              - dps_val: "3"
+                value_redirect: preset_3
+              - dps_val: "4"
+                value_redirect: preset_4
+              - dps_val: "5"
+                value_redirect: preset_5
+              - dps_val: "6"
+                value_redirect: preset_6
+      - id: 107
+        type: string
+        optional: true
+        name: preset_1
+        mapping:
+          - dps_val: "1"
+            value: true
+      - id: 107
+        type: string
+        optional: true
+        name: preset_2
+        mapping:
+          - dps_val: "2"
+            value: true
+      - id: 107
+        type: string
+        optional: true
+        name: preset_3
+        mapping:
+          - dps_val: "3"
+            value: true
+      - id: 107
+        type: string
+        optional: true
+        name: preset_4
+        mapping:
+          - dps_val: "4"
+            value: true
+      - id: 107
+        type: string
+        optional: true
+        name: preset_5
+        mapping:
+          - dps_val: "5"
+            value: true
+      - id: 107
+        type: string
+        optional: true
+        name: preset_6
+        mapping:
+          - dps_val: "6"
+            value: true
+
   - entity: number
     name: Ambient speed
     icon: "mdi:speedometer"
